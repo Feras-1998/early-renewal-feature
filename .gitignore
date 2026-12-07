@@ -1,7 +1,1 @@
-node_modules/
-
-# Compiled output of the TypeScript sources (run `npm run build`)
-app.js
-pages/**/*.js
-components/**/*.js
-utils/**/*.js
+/node_modules
