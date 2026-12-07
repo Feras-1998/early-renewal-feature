@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "lib": ["ES2018"],
+    "module": "commonjs",
+    "types": ["miniprogram-api-typings"],
+    "strict": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "removeComments": false,
+    "sourceMap": false
+  },
+  "include": ["app.ts", "pages/**/*.ts", "components/**/*.ts", "utils/**/*.ts", "typings/**/*.d.ts"],
+  "exclude": ["node_modules"]
+}

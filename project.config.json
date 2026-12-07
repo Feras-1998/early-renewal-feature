@@ -1,0 +1,84 @@
+{
+	"description": "Early renewal feature (TCMPP / TCSAS mini program, TypeScript)",
+	"projectname": "early-renewal-feature",
+	"appid": "",
+	"compileType": "miniprogram",
+	"setting": {
+		"es6": true,
+		"enhance": true,
+		"postcss": true,
+		"minified": true,
+		"urlCheck": false,
+		"newFeature": true,
+		"nodeModules": true,
+		"autoAudits": false,
+		"uploadWithSourceMap": true,
+		"uglifyFileName": true,
+		"remoteDebugLogEnable": true,
+		"prefetch": false
+	},
+	"SASappid": "touristId",
+	"scripts": {},
+	"condition": {
+		"search": {
+			"current": -1,
+			"list": []
+		},
+		"conversation": {
+			"current": -1,
+			"list": []
+		},
+		"plugin": {
+			"current": -1,
+			"list": []
+		},
+		"game": {
+			"current": -1,
+			"list": []
+		},
+		"gamePlugin": {
+			"current": -1,
+			"list": []
+		},
+		"miniprogram": {
+			"current": 0,
+			"list": [
+				{
+					"id": -1,
+					"name": "pages/index/index",
+					"pathName": "pages/index/index",
+					"query": "",
+					"scene": null
+				}
+			]
+		}
+	},
+	"packOptions": {
+		"ignore": [
+			{
+				"type": "folder",
+				"value": "node_modules"
+			},
+			{
+				"type": "folder",
+				"value": "typings"
+			},
+			{
+				"type": "suffix",
+				"value": ".ts"
+			},
+			{
+				"type": "file",
+				"value": "tsconfig.json"
+			},
+			{
+				"type": "file",
+				"value": "package.json"
+			},
+			{
+				"type": "file",
+				"value": "package-lock.json"
+			}
+		]
+	}
+}
