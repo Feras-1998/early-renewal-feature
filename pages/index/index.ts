@@ -1,17 +1,14 @@
-const app = getApp<IAppOption>();
-
 Page({
   data: {
-    avatar: '',
-    subscription: {
-      name: '',
-      plan: '',
-      msisdn: ''
-    }
+    user: { msisdn: '', balance: 0, lastRenewal: new Date(), isActive: false } as IUser,
+    userSubscription: { name: '', plan: '', dueAmount: 0, serviceFees: 0, total: 0 } as IUserSubscription,
   },
   onLoad() {
-    console.log("app.globalData", app);
-    this.setData({subscription: app.globalData.subscription})
+    const app = getApp<IAppOption>();
+    const { user, userSubscription } = app.globalData;
+    if (user && userSubscription) {
+      this.setData({ user, userSubscription });
+    }
   },
   onShow() {
 
@@ -31,4 +28,26 @@ Page({
   onAvatar() {
     console.log('action-bar: avatar');
   },
+  goToPayLater() {
+    if (!this.data.user.isActive) {
+      wx.navigateTo({ url: '/pages/already-due/already-due' });
+      return;
+    }
+
+    if (this.data.user.balance < this.data.userSubscription.total) {
+      wx.navigateTo({ url: '/pages/insufficient-balance/insufficient-balance' });
+      return;
+    }
+
+    const now = new Date();
+    const lastRenewal = new Date(this.data.user.lastRenewal);
+    lastRenewal.setDate(lastRenewal.getDate() + 1);
+    console.log('lastRenewal', lastRenewal);
+    if (lastRenewal > now) {
+      wx.navigateTo({ url: '/pages/too-early/too-early' });
+      return;
+    }
+
+    wx.navigateTo({ url: '/pages/renew-pay-later/renew-pay-later' });
+  }
 });

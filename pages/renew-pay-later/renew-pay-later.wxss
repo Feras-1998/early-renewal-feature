@@ -1,0 +1,55 @@
+/* Reuse the cards, rows, total and button styles from the confirmation page */
+@import "../index/index.wxss";
+
+/* Leave room at the bottom so the cards are not hidden behind the footer */
+.container--pay-later {
+  padding-bottom: 520rpx;
+}
+
+/* Due amount row sits closer to the Service fees row below it */
+.row--tight {
+  padding-bottom: 0;
+}
+
+/* Footer: info banner + Renew now button */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #FFFFFF;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx 24rpx 44rpx;
+  background-color: #E5ECFA;
+}
+
+.info__icon {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.info__text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 44rpx;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #527EDB;
+}
+
+.info__paragraph {
+  margin-top: 40rpx;
+}
+
+.footer__action {
+  padding: 32rpx 32rpx calc(64rpx + env(safe-area-inset-bottom));
+}
+
+.renew-btn--footer {
+  margin-top: 0;
+}

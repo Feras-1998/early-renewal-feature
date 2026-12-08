@@ -1,0 +1,20 @@
+<action-bar show-actions="{{false}}" />
+
+<view class="container">
+  <view class="header">Early renewal</view>
+
+  <view class="illustration">
+    <image class="illustration__img" src="../../assets/illustration-info.png" mode="aspectFit" />
+  </view>
+
+  <view class="message">
+    <text class="message__label">Information</text>
+    <text class="message__heading">That’s too early</text>
+    <text class="message__body">You can early renew your subscription again after 24 hours of your last renewal.</text>
+  </view>
+
+  <view class="actions">
+    <button class="btn btn--primary" hover-class="btn--primary-active" bind:tap="onBackToMyLine">Back to my line</button>
+    <button class="btn btn--secondary" hover-class="btn--secondary-active" bind:tap="onBackToWelcome">Back to welcome</button>
+  </view>
+</view>

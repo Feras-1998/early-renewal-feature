@@ -1,0 +1,79 @@
+<action-bar
+  avatar=""
+  bind:back="onBack"
+  bind:search="onSearch"
+  bind:notification="onNotification"
+  bind:help="onHelp"
+  bind:avatar="onAvatar"
+/>
+
+<view class="container container--pay-later">
+  <view class="header">Renew now & pay later</view>
+
+  <!-- Plan card -->
+  <view class="card">
+    <view class="item">
+      <view class="item__icon">
+        <image class="item__icon-img" src="../../assets/sim-card.png" mode="aspectFit" />
+      </view>
+      <view class="item__text">
+        <text class="item__title">{{userSubscription.name}}</text>
+        <text class="item__subtitle">{{userSubscription.plan}}</text>
+      </view>
+    </view>
+
+    <view class="divider" />
+
+    <text class="label">Billing number :</text>
+    <text class="value">{{user.msisdn}}</text>
+  </view>
+
+  <!-- Payment card -->
+  <view class="card card--payment">
+    <text class="label">Payment method :</text>
+    <view class="item item--spaced">
+      <view class="item__icon">
+        <image class="item__icon-img" src="../../assets/mobile-balance.png" mode="aspectFit" />
+      </view>
+      <view class="item__text">
+        <text class="item__title">Mobile balance</text>
+        <text class="item__subtitle">{{user.balance}} JD</text>
+      </view>
+    </view>
+
+    <view class="divider" />
+
+    <text class="label">Payment summary :</text>
+    <view class="row row--tight">
+      <text class="row__name">Due amount</text>
+      <text class="row__amount">{{userSubscription.dueAmount}} JD</text>
+    </view>
+    <view class="row">
+      <text class="row__name">Service fees</text>
+      <text class="row__amount">{{userSubscription.serviceFees}} JD</text>
+    </view>
+
+    <view class="total">
+      <text class="total__name">Total debt amount</text>
+      <view class="total__amount">
+        <text class="total__value">{{userSubscription.total}}</text>
+        <text class="total__currency">JD</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- Info banner + button, stuck to the bottom of the screen -->
+<view class="footer">
+  <view class="info">
+    <image class="info__icon" src="../../assets/info.png" mode="aspectFit" />
+    <view class="info__text">
+      <text>The total debt amount will be deducted when you recharge your line or receive balance transfers from other Orange lines.</text>
+      <text class="info__paragraph">You will not be able to use this service again unless you fully pay the total debt amount.</text>
+    </view>
+  </view>
+
+  <view class="footer__action">
+    <button class="renew-btn renew-btn--footer" hover-class="renew-btn--active">Renew now</button>
+  </view>
+</view>

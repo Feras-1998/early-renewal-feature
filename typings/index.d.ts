@@ -1,11 +1,21 @@
 interface IAppOption {
   globalData: {
-    subscription: ISubscription;
+    user: IUser | null,
+    userSubscription: IUserSubscription | null;
   };
 }
 
-interface ISubscription {
-  name: string;
-  plan: string;
-  msisdn: string;
+interface IUser {
+  msisdn: string | null;
+  balance: number;
+  lastRenewal: Date;
+  isActive: boolean;
+}
+
+interface IUserSubscription {
+  name: string | null;
+  plan: string | null;
+  dueAmount: number;
+  serviceFees: number;
+  total: number;
 }

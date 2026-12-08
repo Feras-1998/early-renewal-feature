@@ -5,6 +5,7 @@
  * Properties
  *   avatar               Avatar image URL. Empty shows a yellow circle with a person icon.
  *   showBack             Show the back arrow (default true).
+ *   showActions          Show search, bell, help and avatar on the right (default true).
  *   autoBack             Call wx.navigateBack when the back arrow is tapped (default true).
  *   showNotificationDot  Show a red dot on the bell (default false).
  *   safeArea             Pad the bar below the system status bar (default true).
@@ -19,6 +20,7 @@ Component({
     properties: {
         avatar: { type: String, value: '' },
         showBack: { type: Boolean, value: true },
+        showActions: { type: Boolean, value: true },
         autoBack: { type: Boolean, value: true },
         showNotificationDot: { type: Boolean, value: false },
         safeArea: { type: Boolean, value: true },

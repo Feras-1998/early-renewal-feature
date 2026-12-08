@@ -6,7 +6,7 @@
       </view>
     </view>
 
-    <view class="action-bar__right">
+    <view wx:if="{{showActions}}" class="action-bar__right">
       <view class="action-bar__btn" hover-class="action-bar__btn--active" bindtap="onSearchTap" aria-role="button" aria-label="Search">
         <image class="action-bar__icon" src="../../assets/action-bar/search.png" mode="aspectFit" />
       </view>

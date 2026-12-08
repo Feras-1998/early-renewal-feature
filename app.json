@@ -1,6 +1,10 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/index/index",
+    "pages/renew-pay-later/renew-pay-later",
+    "pages/insufficient-balance/insufficient-balance",
+    "pages/already-due/already-due",
+    "pages/too-early/too-early"
   ],
   "window": {
     "navigationBarTitleText": "Early Renewal",

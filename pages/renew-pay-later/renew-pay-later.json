@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/action-bar"
+  }
+}

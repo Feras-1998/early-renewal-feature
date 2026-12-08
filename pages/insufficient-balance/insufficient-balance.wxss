@@ -1,0 +1,98 @@
+.container {
+  min-height: 100vh;
+  padding: 0 32rpx 48rpx;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+}
+
+.header {
+  margin: 8rpx 0 0;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 56rpx;
+  color: #1C1B1F;
+}
+
+/* Illustration, centered */
+.illustration {
+  display: flex;
+  justify-content: center;
+  margin-top: 112rpx;
+}
+
+.illustration__img {
+  width: 340rpx;
+  height: 352rpx;
+}
+
+/* Message */
+.message {
+  margin-top: 104rpx;
+}
+
+.message__label {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  line-height: 40rpx;
+  color: #CD3C14;
+}
+
+.message__heading {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 40rpx;
+  color: #000000;
+}
+
+.message__body {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color: #666666;
+}
+
+/* Buttons */
+.actions {
+  margin-top: 80rpx;
+}
+
+.actions .btn {
+  width: 100%;
+  height: 80rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 80rpx;
+  box-sizing: border-box;
+}
+
+.actions .btn::after {
+  border: none;
+}
+
+.actions .btn--primary {
+  background-color: #F16E00;
+  color: #FFFFFF;
+}
+
+.actions .btn--primary-active {
+  background-color: #D96300;
+}
+
+.actions .btn--secondary {
+  margin-top: 32rpx;
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 2rpx solid #000000;
+  line-height: 76rpx;
+}
+
+.actions .btn--secondary-active {
+  background-color: #F2F2F2;
+}
