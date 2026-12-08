@@ -1,0 +1,77 @@
+.action-bar {
+  width: 100%;
+  background-color: #FFFFFF;
+  box-sizing: border-box;
+  padding-top: 12px;
+}
+
+.action-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96rpx;
+  padding: 0 24rpx;
+}
+
+.action-bar__left,
+.action-bar__right {
+  display: flex;
+  align-items: center;
+}
+
+.action-bar__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+}
+
+.action-bar__right .action-bar__btn {
+  margin-left: 20rpx;
+}
+
+.action-bar__btn--active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.action-bar__icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.action-bar__dot {
+  position: absolute;
+  top: 14rpx;
+  right: 16rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background-color: #E34D59;
+  border: 2rpx solid #FFFFFF;
+}
+
+.action-bar__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  margin-left: 28rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #FFCC00;
+}
+
+.action-bar__avatar-img {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+}
+
+.action-bar__avatar-placeholder {
+  width: 36rpx;
+  height: 36rpx;
+}

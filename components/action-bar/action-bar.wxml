@@ -1,0 +1,26 @@
+<view class="action-bar">
+  <view class="action-bar__inner">
+    <view class="action-bar__left">
+      <view wx:if="{{showBack}}" class="action-bar__btn" hover-class="action-bar__btn--active" bindtap="onBackTap" aria-role="button" aria-label="Back">
+        <image class="action-bar__icon" src="../../assets/action-bar/arrow-left.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="action-bar__right">
+      <view class="action-bar__btn" hover-class="action-bar__btn--active" bindtap="onSearchTap" aria-role="button" aria-label="Search">
+        <image class="action-bar__icon" src="../../assets/action-bar/search.png" mode="aspectFit" />
+      </view>
+      <view class="action-bar__btn" hover-class="action-bar__btn--active" bindtap="onNotificationTap" aria-role="button" aria-label="Notifications">
+        <image class="action-bar__icon" src="../../assets/action-bar/notification.png" mode="aspectFit" />
+        <view wx:if="{{showNotificationDot}}" class="action-bar__dot" />
+      </view>
+      <view class="action-bar__btn" hover-class="action-bar__btn--active" bindtap="onHelpTap" aria-role="button" aria-label="Help">
+        <image class="action-bar__icon" src="../../assets/action-bar/calque.png" mode="aspectFit" />
+      </view>
+      <view class="action-bar__avatar" hover-class="action-bar__btn--active" bindtap="onAvatarTap" aria-role="button" aria-label="Profile">
+        <image wx:if="{{avatar}}" class="action-bar__avatar-img" src="{{avatar}}" mode="aspectFill" />
+        <image wx:else class="action-bar__avatar-placeholder" src="../../assets/action-bar/profile.png" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+</view>
