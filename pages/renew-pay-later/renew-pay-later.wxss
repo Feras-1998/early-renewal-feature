@@ -23,7 +23,9 @@
 .info {
   display: flex;
   align-items: center;
-  padding: 24rpx 32rpx 24rpx 44rpx;
+  padding-block: 24rpx;
+  padding-inline-start: 44rpx;
+  padding-inline-end: 32rpx;
   background-color: #E5ECFA;
 }
 
@@ -36,7 +38,7 @@
 .info__text {
   display: flex;
   flex-direction: column;
-  margin-left: 44rpx;
+  margin-inline-start: 44rpx;
   font-size: 28rpx;
   line-height: 40rpx;
   color: #527EDB;

@@ -1,23 +1,24 @@
-<wxs module="money" src="../../utils/money.wxs" />
-
+<!-- dir is "rtl" for Arabic and "ltr" for English. app.wxss flips the layout for "rtl". -->
+<view class="{{dir}}">
 <action-bar show-actions="{{false}}" />
 
 <view class="container">
-  <view class="header">Confirmation</view>
+  <view class="header">{{t.header}}</view>
 
   <view class="illustration">
     <image class="illustration__img" src="../../assets/illustration-error.png" mode="aspectFit" />
   </view>
 
   <view class="message">
-    <text class="message__label">Error</text>
-    <text class="message__heading">Insufficient balance</text>
-    <text class="message__body">Oops! Your balance is insufficient, an additional amount of {{money.format(userSubscription.total - user.balance, moneyDecimals)}} JD is needed to complete this action !</text>
-    <text class="message__body">Recharge your account balance to proceed.</text>
+    <text class="message__label">{{t.labelError}}</text>
+    <text class="message__heading">{{t.heading}}</text>
+    <text class="message__body">{{bodyText}}</text>
+    <text class="message__body">{{t.recharge}}</text>
   </view>
 
   <view class="actions">
-    <button class="btn btn--primary" hover-class="btn--primary-active" bind:tap="onRecharge">Recharge my line</button>
-    <button class="btn btn--secondary" hover-class="btn--secondary-active" bind:tap="goToPayLater">Renew now & pay later</button>
+    <button class="btn btn--primary" hover-class="btn--primary-active" bind:tap="onRecharge">{{t.rechargeMyLine}}</button>
+    <button class="btn btn--secondary" hover-class="btn--secondary-active" bind:tap="goToPayLater">{{t.renewPayLater}}</button>
   </view>
+</view>
 </view>

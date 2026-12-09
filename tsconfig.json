@@ -13,6 +13,6 @@
     "removeComments": false,
     "sourceMap": false
   },
-  "include": ["app.ts", "pages/**/*.ts", "components/**/*.ts", "utils/**/*.ts", "typings/**/*.d.ts"],
+  "include": ["app.ts", "pages/**/*.ts", "components/**/*.ts", "utils/**/*.ts", "i18n/**/*.ts", "typings/**/*.d.ts"],
   "exclude": ["node_modules"]
 }

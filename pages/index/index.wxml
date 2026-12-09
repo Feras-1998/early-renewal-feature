@@ -1,5 +1,7 @@
 <wxs module="money" src="../../utils/money.wxs" />
 
+<!-- dir is "rtl" for Arabic and "ltr" for English. app.wxss flips the layout for "rtl". -->
+<view class="{{dir}}">
 <action-bar
   avatar=""
   bind:back="onBack"
@@ -10,7 +12,10 @@
 />
 
 <view class="container">
-  <view class="header">Early renewal confirmation</view>
+  <view class="header-row">
+    <view class="header">{{t.header}}</view>
+    <view class="lang-switch" hover-class="lang-switch--active" bindtap="onSwitchLang" aria-role="button">{{t.switchLanguage}}</view>
+  </view>
 
   <!-- Plan card -->
   <view class="card">
@@ -26,39 +31,40 @@
 
     <view class="divider" />
 
-    <text class="label">Mobile number :</text>
+    <text class="label">{{t.mobileNumber}}</text>
     <text class="value">{{user.msisdn}}</text>
   </view>
 
   <!-- Payment card -->
   <view class="card card--payment">
-    <text class="label">Payment method :</text>
+    <text class="label">{{t.paymentMethod}}</text>
     <view class="item item--spaced">
       <view class="item__icon">
         <image class="item__icon-img" src="../../assets/mobile-balance.png" mode="aspectFit" />
       </view>
       <view class="item__text">
-        <text class="item__title">Mobile balance</text>
-        <text class="item__subtitle">{{money.format(user.balance, moneyDecimals)}} JD</text>
+        <text class="item__title">{{t.mobileBalance}}</text>
+        <text class="item__subtitle">{{money.format(user.balance, moneyDecimals)}} {{t.currency}}</text>
       </view>
     </view>
 
     <view class="divider" />
 
-    <text class="label">Payment summary :</text>
+    <text class="label">{{t.paymentSummary}}</text>
     <view class="row">
-      <text class="row__name">Due amount</text>
-      <text class="row__amount">{{money.format(userSubscription.dueAmount, moneyDecimals)}} JD</text>
+      <text class="row__name">{{t.dueAmount}}</text>
+      <text class="row__amount">{{money.format(userSubscription.dueAmount, moneyDecimals)}} {{t.currency}}</text>
     </view>
 
     <view class="total">
-      <text class="total__name">Total</text>
+      <text class="total__name">{{t.total}}</text>
       <view class="total__amount">
         <text class="total__value">{{money.format(userSubscription.dueAmount, moneyDecimals)}}</text>
-        <text class="total__currency">JD</text>
+        <text class="total__currency">{{t.currency}}</text>
       </view>
     </view>
   </view>
 
-  <button class="renew-btn" hover-class="renew-btn--active" bind:tap="goToPayLater">Renew now</button>
+  <button class="renew-btn" hover-class="renew-btn--active" bind:tap="goToPayLater">{{t.renewNow}}</button>
+</view>
 </view>

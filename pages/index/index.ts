@@ -1,12 +1,15 @@
 import { MONEY_DECIMALS } from '../../utils/config';
+import { pageI18n, toggleLang } from '../../i18n/index';
 
 Page({
   data: {
+    ...pageI18n('index'),
     moneyDecimals: MONEY_DECIMALS,
     user: { msisdn: '', balance: 0, lastRenewal: new Date(), isActive: false } as IUser,
     userSubscription: { name: '', plan: '', dueAmount: 0, serviceFees: 0, total: 0 } as IUserSubscription,
   },
   onLoad() {
+    this.setData(pageI18n('index'));
     const app = getApp<IAppOption>();
     const { user, userSubscription } = app.globalData;
     if (user && userSubscription) {
@@ -15,6 +18,9 @@ Page({
   },
   onShow() {
 
+  },
+  onSwitchLang() {
+    toggleLang();
   },
   onBack() {
     console.log('action-bar: back');

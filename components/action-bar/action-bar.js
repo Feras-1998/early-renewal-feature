@@ -1,4 +1,5 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 /**
  * <action-bar> — top action bar for pages that hide the native navigation bar.
  *
@@ -12,7 +13,11 @@
  *
  * Events
  *   bind:back  bind:search  bind:notification  bind:help  bind:avatar
+ *
+ * Language: the accessibility labels come from i18n, and in Arabic (RTL) the bar
+ * flips and the back arrow is mirrored to point right.
  */
+const index_1 = require("../../i18n/index");
 Component({
     options: {
         addGlobalClass: false,
@@ -25,7 +30,24 @@ Component({
         showNotificationDot: { type: Boolean, value: false },
         safeArea: { type: Boolean, value: true },
     },
-    data: {},
+    data: {
+        isRtl: false,
+        labels: {},
+    },
+    lifetimes: {
+        attached() {
+            this.setData({
+                isRtl: (0, index_1.isRtl)(),
+                labels: {
+                    back: (0, index_1.t)('actionBar.back'),
+                    search: (0, index_1.t)('actionBar.search'),
+                    notifications: (0, index_1.t)('actionBar.notifications'),
+                    help: (0, index_1.t)('actionBar.help'),
+                    profile: (0, index_1.t)('actionBar.profile'),
+                },
+            });
+        },
+    },
     methods: {
         onBackTap() {
             this.triggerEvent('back');

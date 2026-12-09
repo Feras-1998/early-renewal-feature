@@ -1,5 +1,7 @@
 <wxs module="money" src="../../utils/money.wxs" />
 
+<!-- dir is "rtl" for Arabic and "ltr" for English. app.wxss flips the layout for "rtl". -->
+<view class="{{dir}}">
 <action-bar
   avatar=""
   bind:back="onBack"
@@ -10,7 +12,7 @@
 />
 
 <view class="container container--pay-later">
-  <view class="header">Renew now & pay later</view>
+  <view class="header">{{t.header}}</view>
 
   <!-- Plan card -->
   <view class="card">
@@ -26,40 +28,40 @@
 
     <view class="divider" />
 
-    <text class="label">Billing number :</text>
+    <text class="label">{{t.billingNumber}}</text>
     <text class="value">{{user.msisdn}}</text>
   </view>
 
   <!-- Payment card -->
   <view class="card card--payment">
-    <text class="label">Payment method :</text>
+    <text class="label">{{t.paymentMethod}}</text>
     <view class="item item--spaced">
       <view class="item__icon">
         <image class="item__icon-img" src="../../assets/mobile-balance.png" mode="aspectFit" />
       </view>
       <view class="item__text">
-        <text class="item__title">Mobile balance</text>
-        <text class="item__subtitle">{{money.format(user.balance, moneyDecimals)}} JD</text>
+        <text class="item__title">{{t.mobileBalance}}</text>
+        <text class="item__subtitle">{{money.format(user.balance, moneyDecimals)}} {{t.currency}}</text>
       </view>
     </view>
 
     <view class="divider" />
 
-    <text class="label">Payment summary :</text>
+    <text class="label">{{t.paymentSummary}}</text>
     <view class="row row--tight">
-      <text class="row__name">Due amount</text>
-      <text class="row__amount">{{money.format(userSubscription.dueAmount, moneyDecimals)}} JD</text>
+      <text class="row__name">{{t.dueAmount}}</text>
+      <text class="row__amount">{{money.format(userSubscription.dueAmount, moneyDecimals)}} {{t.currency}}</text>
     </view>
     <view class="row">
-      <text class="row__name">Service fees</text>
-      <text class="row__amount">{{money.format(userSubscription.serviceFees, moneyDecimals)}} JD</text>
+      <text class="row__name">{{t.serviceFees}}</text>
+      <text class="row__amount">{{money.format(userSubscription.serviceFees, moneyDecimals)}} {{t.currency}}</text>
     </view>
 
     <view class="total">
-      <text class="total__name">Total debt amount</text>
+      <text class="total__name">{{t.totalDebt}}</text>
       <view class="total__amount">
         <text class="total__value">{{money.format(userSubscription.total, moneyDecimals)}}</text>
-        <text class="total__currency">JD</text>
+        <text class="total__currency">{{t.currency}}</text>
       </view>
     </view>
   </view>
@@ -70,12 +72,13 @@
   <view class="info">
     <image class="info__icon" src="../../assets/info.png" mode="aspectFit" />
     <view class="info__text">
-      <text>The total debt amount will be deducted when you recharge your line or receive balance transfers from other Orange lines.</text>
-      <text class="info__paragraph">You will not be able to use this service again unless you fully pay the total debt amount.</text>
+      <text>{{t.infoDeducted}}</text>
+      <text class="info__paragraph">{{t.infoNotAgain}}</text>
     </view>
   </view>
 
   <view class="footer__action">
-    <button class="renew-btn renew-btn--footer" hover-class="renew-btn--active">Renew now</button>
+    <button class="renew-btn renew-btn--footer" hover-class="renew-btn--active">{{t.renewNow}}</button>
   </view>
+</view>
 </view>

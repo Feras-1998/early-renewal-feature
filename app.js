@@ -3,8 +3,8 @@ App({
     globalData: {
         user: {
             msisdn: '0776804730',
-            balance: 50,
-            lastRenewal: new Date("2026-12-01T00:00:00Z"),
+            balance: 55,
+            lastRenewal: new Date("2026-12-09T00:00:00Z"),
             isActive: true,
         },
         userSubscription: {

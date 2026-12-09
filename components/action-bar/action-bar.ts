@@ -11,7 +11,12 @@
  *
  * Events
  *   bind:back  bind:search  bind:notification  bind:help  bind:avatar
+ *
+ * Language: the accessibility labels come from i18n, and in Arabic (RTL) the bar
+ * flips and the back arrow is mirrored to point right.
  */
+import { isRtl, t } from '../../i18n/index';
+
 Component({
   options: {
     addGlobalClass: false,
@@ -27,6 +32,23 @@ Component({
   },
 
   data: {
+    isRtl: false,
+    labels: {} as Record<string, string>,
+  },
+
+  lifetimes: {
+    attached() {
+      this.setData({
+        isRtl: isRtl(),
+        labels: {
+          back: t('actionBar.back'),
+          search: t('actionBar.search'),
+          notifications: t('actionBar.notifications'),
+          help: t('actionBar.help'),
+          profile: t('actionBar.profile'),
+        },
+      });
+    },
   },
 
   methods: {

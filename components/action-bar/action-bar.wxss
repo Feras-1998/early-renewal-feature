@@ -30,7 +30,7 @@
 }
 
 .action-bar__right .action-bar__btn {
-  margin-left: 20rpx;
+  margin-inline-start: 20rpx;
 }
 
 .action-bar__btn--active {
@@ -59,7 +59,7 @@
   justify-content: center;
   width: 72rpx;
   height: 72rpx;
-  margin-left: 28rpx;
+  margin-inline-start: 28rpx;
   border-radius: 50%;
   overflow: hidden;
   background-color: #FFCC00;
@@ -74,4 +74,15 @@
 .action-bar__avatar-placeholder {
   width: 36rpx;
   height: 36rpx;
+}
+
+/* Arabic (RTL): flip the bar and mirror the back arrow so it points right.
+   The component has its own styles, so it sets direction itself instead of
+   relying on the page. */
+.action-bar--rtl {
+  direction: rtl;
+}
+
+.action-bar--rtl .action-bar__icon--back {
+  transform: scaleX(-1);
 }
