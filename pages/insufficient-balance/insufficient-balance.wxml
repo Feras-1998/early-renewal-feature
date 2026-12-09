@@ -1,3 +1,5 @@
+<wxs module="money" src="../../utils/money.wxs" />
+
 <action-bar show-actions="{{false}}" />
 
 <view class="container">
@@ -10,7 +12,7 @@
   <view class="message">
     <text class="message__label">Error</text>
     <text class="message__heading">Insufficient balance</text>
-    <text class="message__body">Oops! Your balance is insufficient, an additional amount of {{userSubscription.total - user.balance}} JD is needed to complete this action !</text>
+    <text class="message__body">Oops! Your balance is insufficient, an additional amount of {{money.format(userSubscription.total - user.balance, moneyDecimals)}} JD is needed to complete this action !</text>
     <text class="message__body">Recharge your account balance to proceed.</text>
   </view>
 

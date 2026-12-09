@@ -1,0 +1,12 @@
+function format(amount, decimals) {
+  var n = parseFloat(amount);
+  if (isNaN(n)) {
+    return '';
+  }
+  var factor = Math.pow(10, decimals);
+  return (Math.round(n * factor) / factor).toFixed(decimals);
+}
+
+module.exports = {
+  format: format,
+};

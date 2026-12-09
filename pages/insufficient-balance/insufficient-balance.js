@@ -1,6 +1,9 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const config_1 = require("../../utils/config");
 Page({
     data: {
+        moneyDecimals: config_1.MONEY_DECIMALS,
         user: { balance: 0 },
         userSubscription: { total: 0 },
     },

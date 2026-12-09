@@ -1,5 +1,8 @@
+import { MONEY_DECIMALS } from '../../utils/config';
+
 Page({
   data: {
+    moneyDecimals: MONEY_DECIMALS,
     user: { msisdn: '', balance: 0, lastRenewal: new Date(), isActive: false } as IUser,
     userSubscription: { name: '', plan: '', dueAmount: 0, serviceFees: 0, total: 0 } as IUserSubscription,
   },

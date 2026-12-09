@@ -1,5 +1,8 @@
+import { MONEY_DECIMALS } from '../../utils/config';
+
 Page({
   data: {
+    moneyDecimals: MONEY_DECIMALS,
     user: { balance: 0 } as IUser,
     userSubscription: { total: 0 } as IUserSubscription,
   },

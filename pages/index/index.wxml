@@ -1,3 +1,5 @@
+<wxs module="money" src="../../utils/money.wxs" />
+
 <action-bar
   avatar=""
   bind:back="onBack"
@@ -37,7 +39,7 @@
       </view>
       <view class="item__text">
         <text class="item__title">Mobile balance</text>
-        <text class="item__subtitle">{{user.balance}} JD</text>
+        <text class="item__subtitle">{{money.format(user.balance, moneyDecimals)}} JD</text>
       </view>
     </view>
 
@@ -46,13 +48,13 @@
     <text class="label">Payment summary :</text>
     <view class="row">
       <text class="row__name">Due amount</text>
-      <text class="row__amount">{{userSubscription.dueAmount}} JD</text>
+      <text class="row__amount">{{money.format(userSubscription.dueAmount, moneyDecimals)}} JD</text>
     </view>
 
     <view class="total">
       <text class="total__name">Total</text>
       <view class="total__amount">
-        <text class="total__value">{{userSubscription.dueAmount}}</text>
+        <text class="total__value">{{money.format(userSubscription.dueAmount, moneyDecimals)}}</text>
         <text class="total__currency">JD</text>
       </view>
     </view>
